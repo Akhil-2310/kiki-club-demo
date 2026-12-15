@@ -23,6 +23,8 @@ export default function CirclePage() {
 async function Circle() {
   const viewer = await requireMember();
   const g = await getTrustGraph();
+  // The Kiki team isn't part of the friend graph, so they get the whole club instead.
+  if (viewer.role === "staff") return <Network g={g} />;
   const dist = circle(g, viewer.id, 3);
   const first = [...dist].filter(([, d]) => d === 1).map(([id]) => id);
   const second = [...dist].filter(([, d]) => d === 2).map(([id]) => id);
@@ -105,6 +107,69 @@ async function Circle() {
               })}
             </ul>
           </div>
+        </aside>
+      </div>
+    </>
+  );
+}
+
+/** Club-wide view for the Kiki team: how connected the network is, and who needs an intro. */
+function Network({ g }: { g: TrustGraph }) {
+  const people = [...g.members.values()].map((m) => ({ m, friends: neighbours(g, m.id).length }));
+  const links = people.reduce((n, p) => n + p.friends, 0) / 2;
+  const ranked = [...people].sort((a, b) => b.friends - a.friends || a.m.name.localeCompare(b.m.name));
+  const loners = people.filter((p) => p.friends <= 1);
+  return (
+    <>
+      <div>
+        <p className="eyebrow">Kiki team view</p>
+        <h1 className="display mt-1 text-5xl">The club network</h1>
+        <p className="mt-3 max-w-xl text-lg">Who knows who across the club. Members with few connections are the ones to introduce around.</p>
+      </div>
+
+      <dl className="mt-10 grid grid-cols-2 gap-4 md:grid-cols-4">
+        <Stat label="Members in the network" value={people.length} tone="bg-sky" />
+        <Stat label="Connections" value={links} tone="bg-olive" />
+        <Stat label="Avg friends each" value={Math.round((links * 2 * 10) / Math.max(people.length, 1)) / 10} tone="bg-lilac" />
+        <Stat label="Need an intro" value={loners.length} tone="bg-butter/60" />
+      </dl>
+
+      <div className="mt-8 grid gap-8 lg:grid-cols-[1fr_340px]">
+        <div className="card p-5">
+          <p className="eyebrow">Most connected</p>
+          <ul className="mt-3 divide-y divide-line">
+            {ranked.map(({ m, friends }) => (
+              <li key={m.id}>
+                <Link href={`/club/members/${m.id}`} className="flex items-center gap-3 py-3 hover:text-wine">
+                  <Avatar name={m.name} size={36} />
+                  <span className="min-w-0 flex-1">
+                    <span className="block font-semibold text-ink">{m.name} {FLAGS[m.from]}</span>
+                    <span className="block truncate text-xs text-mute">{neighbours(g, m.id).map((id) => firstName(g.members.get(id)!.name)).join(", ") || "No connections yet"}</span>
+                  </span>
+                  <TierBadge g={g} memberId={m.id} />
+                  <span className="w-16 text-right text-sm font-semibold text-wine">{friends} {friends === 1 ? "friend" : "friends"}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <aside className="card self-start p-5">
+          <p className="eyebrow">Need an intro</p>
+          {loners.length === 0 ? (
+            <p className="mt-3 text-sm text-mute">Everyone knows at least two people. 🎉</p>
+          ) : (
+            <ul className="mt-3 space-y-3">
+              {loners.map(({ m, friends }) => (
+                <li key={m.id}>
+                  <Link href={`/club/members/${m.id}`} className="flex items-center gap-3 text-sm hover:text-wine">
+                    <Avatar name={m.name} size={28} />
+                    <span className="font-semibold text-ink">{m.name}</span>
+                    <span className="text-xs text-mute">{friends === 0 ? "no friends yet" : "1 friend"}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          )}
         </aside>
       </div>
     </>

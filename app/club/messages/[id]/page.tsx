@@ -45,7 +45,7 @@ async function Chat({ params }: { params: PageProps<"/club/messages/[id]">["para
             {c.match ? `🏡 ${c.match.listing.title} · ${fmtRange(c.match.startDate, c.match.endDate)}` : hint ?? other?.occupation}
           </p>
         </div>
-        {c.match && <Link href={`/club/matches/${c.match.id}`} className="btn-ghost !px-4 !py-2 !text-sm">View match</Link>}
+        {c.match && <Link href={isStaff ? "/kiki" : `/club/matches/${c.match.id}`} className="btn-ghost !px-4 !py-2 !text-sm">{isStaff ? "Team desk" : "View match"}</Link>}
       </header>
       <Thread
         conversationId={c.id}
