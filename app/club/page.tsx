@@ -84,7 +84,7 @@ async function Club({ searchParams }: { searchParams: PageProps<"/club">["search
         </div>
         <div className="flex gap-2 self-start md:self-auto">
           <Link href="/club/map" className="btn-wine">🗺️ Map view</Link>
-          <Link href="/club/host" className="btn-ghost">+ List my home</Link>
+          {viewer.role !== "staff" && <Link href="/club/host" className="btn-ghost">+ List my home</Link>}
         </div>
       </div>
 

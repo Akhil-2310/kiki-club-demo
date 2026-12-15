@@ -36,7 +36,7 @@ async function Profile({ params }: { params: PageProps<"/club/members/[id]">["pa
   const them = firstName(m.name);
   const [guestbook, allListings] = await Promise.all([getReviews({ subjectId: m.id }), getListings()]);
   const places = allListings.filter((l) => l.hostId === m.id);
-  const a = self ? null : affinity(g, viewer, m);
+  const a = self || viewer.role === "staff" ? null : affinity(g, viewer, m);
   const known = self ? undefined : edgeBetween(g, viewer.id, m.id);
   const s = standing(g, m.id);
   const friends = neighbours(g, m.id).map((fid) => ({ m: g.members.get(fid)!, edge: edgeBetween(g, m.id, fid)! }));
@@ -69,7 +69,7 @@ async function Profile({ params }: { params: PageProps<"/club/members/[id]">["pa
                 <input type="hidden" name="memberId" value={m.id} />
                 <SubmitButton className="btn-wine" pendingText="Opening…">Message {them}</SubmitButton>
               </form>
-              {known ? (
+              {viewer.role === "staff" ? null : known ? (
                 <form action={removeConnectionAction} className="flex items-center gap-2 rounded-full bg-olive px-4 py-2 text-sm font-medium text-wine">
                   <input type="hidden" name="memberId" value={m.id} />
                   🫶 In your circle

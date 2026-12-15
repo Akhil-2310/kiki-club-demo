@@ -28,6 +28,13 @@ export async function requireMember() {
   return viewer;
 }
 
+/** Member-only pages (matches, hosting, profile, invites). The Kiki team goes to its desk instead. */
+export async function requireClubMember() {
+  const viewer = await requireMember();
+  if (viewer.role === "staff") redirect("/kiki");
+  return viewer;
+}
+
 /** Kiki team only (the team desk and its actions). */
 export async function requireStaff() {
   const viewer = await getViewer();

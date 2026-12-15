@@ -12,7 +12,7 @@ import { type TrustGraph, affinity } from "@/lib/affinity";
 import { getMatch, getMatchConversationId, getReviews, getTrustGraph, type HydratedMatch } from "@/lib/db";
 import { FLAGS, firstName, fmtDate, fmtRange, gbp, nightsBetween } from "@/lib/format";
 import { quote } from "@/lib/pricing";
-import { requireMember } from "@/lib/session";
+import { requireClubMember } from "@/lib/session";
 import type { Member } from "@/lib/types";
 import { Agreement } from "./agreement";
 import { ReviewForm } from "./review-form";
@@ -31,7 +31,7 @@ export default function MatchPage(props: PageProps<"/club/matches/[id]">) {
 }
 
 async function Match({ params }: { params: PageProps<"/club/matches/[id]">["params"] }) {
-  const viewer = await requireMember();
+  const viewer = await requireClubMember();
   const { id } = await params;
   const m = await getMatch(id);
   if (!m || (m.guestId !== viewer.id && m.hostId !== viewer.id)) notFound();

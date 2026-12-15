@@ -31,7 +31,8 @@ async function Listing({ params, searchParams }: PageProps<"/club/listings/[id]"
   const host = listing.host;
   const isHost = listing.hostId === viewer.id;
   const [myMatches, reviews, g] = await Promise.all([getMatchesFor(viewer.id), getReviews({ subjectId: host.id }), getTrustGraph()]);
-  const a = !isHost && g.members.has(host.id) ? affinity(g, viewer, g.members.get(host.id)!) : null;
+  const isStaff = viewer.role === "staff";
+  const a = !isHost && !isStaff && g.members.has(host.id) ? affinity(g, viewer, g.members.get(host.id)!) : null;
   const forThis = myMatches.filter((m) => m.listingId === listing.id);
   const existing = forThis.find((m) => m.guestId === viewer.id && m.status !== "declined");
 
@@ -119,7 +120,13 @@ async function Listing({ params, searchParams }: PageProps<"/club/listings/[id]"
             <p><span className="font-display text-4xl font-black text-wine">{gbp(listing.nightlyRate)}</span> <span className="text-mute">/ night</span></p>
             <p className="mt-1 text-sm text-mute">Available {fmtRange(listing.availableFrom, listing.availableTo)}</p>
             <div className="mt-5 border-t border-line pt-5">
-              {isHost ? (
+              {isStaff ? (
+                <>
+                  <p className="font-semibold text-ink">Kiki team view</p>
+                  <p className="mt-1 text-sm">Members request stays here; you matchmake them on the team desk.</p>
+                  <Link href="/kiki" className="btn-ghost mt-4 w-full">Open team desk</Link>
+                </>
+              ) : isHost ? (
                 <>
                   <p className="font-semibold text-ink">This is your place</p>
                   <p className="mt-1 text-sm">

@@ -7,7 +7,7 @@ import { StatusPill } from "@/components/match-status";
 import { getMatchesFor, type HydratedMatch } from "@/lib/db";
 import { FLAGS, firstName, fmtRange } from "@/lib/format";
 import { needsMe } from "@/lib/match";
-import { requireMember } from "@/lib/session";
+import { requireClubMember } from "@/lib/session";
 
 export const metadata: Metadata = { title: "Matches" };
 
@@ -24,7 +24,7 @@ export default function MatchesPage() {
 }
 
 async function Matches() {
-  const viewer = await requireMember();
+  const viewer = await requireClubMember();
   const matches = await getMatchesFor(viewer.id);
   return (
     <div className="mt-10 space-y-12">

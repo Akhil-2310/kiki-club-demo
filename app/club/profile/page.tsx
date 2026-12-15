@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
-import { requireMember } from "@/lib/session";
+import { requireClubMember } from "@/lib/session";
 import { ProfileForm } from "./profile-form";
 
 export const metadata: Metadata = { title: "Your profile" };
@@ -17,7 +17,7 @@ export default function ProfilePage() {
 }
 
 async function Profile() {
-  const viewer = await requireMember();
+  const viewer = await requireClubMember();
   return (
     <>
       <Link href={`/club/members/${viewer.id}`} className="text-sm font-medium text-mute hover:text-wine">← See my profile</Link>

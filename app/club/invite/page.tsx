@@ -3,7 +3,7 @@ import { Suspense } from "react";
 import { Avatar } from "@/components/avatar";
 import { getInvitees } from "@/lib/db";
 import { FLAGS, fmtDate } from "@/lib/format";
-import { requireMember } from "@/lib/session";
+import { requireClubMember } from "@/lib/session";
 import { CopyButton } from "./copy-button";
 
 export const metadata: Metadata = { title: "Invite a friend" };
@@ -19,7 +19,7 @@ export default function InvitePage() {
 }
 
 async function Invite() {
-  const viewer = await requireMember();
+  const viewer = await requireClubMember();
   const invitees = await getInvitees(viewer.id);
   const link = `/join?code=${viewer.inviteCode}`;
 

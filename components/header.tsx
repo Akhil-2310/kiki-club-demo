@@ -46,28 +46,42 @@ async function ViewerNav() {
     );
   }
 
-  const [matches, unread] = await Promise.all([getMatchesFor(viewer.id), getUnreadCount(viewer.id)]);
+  const isStaff = viewer.role === "staff";
+  const [matches, unread] = await Promise.all([isStaff ? Promise.resolve([]) : getMatchesFor(viewer.id), getUnreadCount(viewer.id)]);
   const waiting = matches.filter((m) => needsMe(m, viewer.id)).length;
 
   return (
     <nav className="flex items-center gap-1">
-      <div className="hidden items-center gap-0.5 md:flex">
-        <NavLink href="/club" exact>Find a place</NavLink>
-        <NavLink href="/club/map">Map</NavLink>
-        <NavLink href="/club/matches">
-          Matches
-          <Badge n={waiting} />
-        </NavLink>
-        <NavLink href="/club/messages">
-          Messages
-          <Badge n={unread} />
-        </NavLink>
-        <NavLink href="/club/circle">Circle</NavLink>
-        <NavLink href="/club/host">List my home</NavLink>
-        {viewer.role === "staff" && <NavLink href="/kiki">Team desk</NavLink>}
-      </div>
+      {isStaff ? (
+        // Kiki team: no matches or listing of their own, just the desk, the club and its chats.
+        <div className="hidden items-center gap-0.5 md:flex">
+          <NavLink href="/kiki">Team desk</NavLink>
+          <NavLink href="/club" exact>Homes</NavLink>
+          <NavLink href="/club/map">Map</NavLink>
+          <NavLink href="/club/messages">
+            Messages
+            <Badge n={unread} />
+          </NavLink>
+          <NavLink href="/club/circle">Network</NavLink>
+        </div>
+      ) : (
+        <div className="hidden items-center gap-0.5 md:flex">
+          <NavLink href="/club" exact>Find a place</NavLink>
+          <NavLink href="/club/map">Map</NavLink>
+          <NavLink href="/club/matches">
+            Matches
+            <Badge n={waiting} />
+          </NavLink>
+          <NavLink href="/club/messages">
+            Messages
+            <Badge n={unread} />
+          </NavLink>
+          <NavLink href="/club/circle">Circle</NavLink>
+          <NavLink href="/club/host">List my home</NavLink>
+        </div>
+      )}
       <div className="ml-2 flex items-center gap-1 border-l border-line pl-3">
-        <Link href={viewer.role === "staff" ? "/kiki" : `/club/members/${viewer.id}`} title="Your profile" className="rounded-full transition hover:opacity-80">
+        <Link href={isStaff ? "/kiki" : `/club/members/${viewer.id}`} title="Your profile" className="rounded-full transition hover:opacity-80">
           <Avatar name={viewer.name} size={32} />
         </Link>
         <SignOut />

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { requireMember } from "@/lib/session";
+import { requireClubMember } from "@/lib/session";
 import { HostForm } from "./host-form";
 
 export const metadata: Metadata = { title: "List my home" };
@@ -39,6 +39,6 @@ export default function HostPage() {
 }
 
 async function Gate() {
-  const viewer = await requireMember();
+  const viewer = await requireClubMember();
   return <HostForm defaultArea={viewer.area} />;
 }
