@@ -1,0 +1,21 @@
+version: 1
+frontend:
+  phases:
+    preBuild:
+      commands:
+        - nvm install 22 && nvm use 22
+        - npm ci
+    build:
+      commands:
+        # Amplify only passes environment variables to the build, not to the running server,
+        # so copy the ones the server needs into .env.production (read by `next start`).
+        - env | grep -E '^(DATABASE_URL|DEMO_MODE|DEMO_PASSWORD)=' >> .env.production
+        - npm run build
+  artifacts:
+    baseDirectory: .next
+    files:
+      - '**/*'
+  cache:
+    paths:
+      - .next/cache/**/*
+      - node_modules/**/*
