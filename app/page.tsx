@@ -32,7 +32,7 @@ export default function Home() {
   return (
     <>
       {/* Hero */}
-      <section className="relative -mt-[68px] flex min-h-[640px] items-center justify-center overflow-hidden pt-[68px] text-center text-white sm:min-h-[720px]">
+      <section className="relative -mt-[68px] flex min-h-[max(640px,100svh)] items-center justify-center overflow-hidden pt-[68px] pb-28 text-center text-white">
         <Image src={u("1526129318478-62ed807ebdf9", 2000)} alt="" fill priority sizes="100vw" className="object-cover" />
         <div className="absolute inset-0 bg-gradient-to-b from-black/45 via-black/35 to-black/60" />
         <div className="relative px-6">
