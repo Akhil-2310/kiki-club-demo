@@ -27,7 +27,8 @@ async function Chat({ params }: { params: PageProps<"/club/messages/[id]">["para
   if (!c) notFound();
   const [messages, g] = await Promise.all([getMessages(c.id), getTrustGraph()]);
   const other = c.others[0];
-  const a = other && g.members.has(other.id) ? affinity(g, viewer, g.members.get(other.id)!) : null;
+  const isStaff = viewer.role === "staff";
+  const a = !isStaff && other && g.members.has(other.id) ? affinity(g, viewer, g.members.get(other.id)!) : null;
   const hint = a ? trustHint(a) : null;
   const people = Object.fromEntries(c.members.map((x) => [x.member.id, { name: x.member.name, first: firstName(x.member.name) }]));
 
@@ -50,8 +51,9 @@ async function Chat({ params }: { params: PageProps<"/club/messages/[id]">["para
         conversationId={c.id}
         viewerId={viewer.id}
         people={people}
+        kikiIds={c.kikiIds}
         initial={messages.map((m) => ({ id: m.id, authorId: m.authorId, body: m.body, createdAt: m.createdAt }))}
-        placeholder={other ? `Message ${firstName(other.name)}…` : "Write a message…"}
+        placeholder={isStaff ? "Reply as Kiki…" : other ? `Message ${firstName(other.name)}…` : "Write a message…"}
       />
     </>
   );

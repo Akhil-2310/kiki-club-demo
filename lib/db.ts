@@ -179,8 +179,9 @@ export async function getInbox(memberId: string) {
   const unreadBy = new Map(unread.map((u) => [u.id, u.n]));
   return rows.map((c) => ({
     ...c,
-    others: c.members.map((x) => x.member).filter((m) => m.id !== memberId),
+    others: othersIn(c.members, memberId),
     last: c.messages[0],
+    lastByKiki: isKikiAuthor(c.members, c.messages[0]?.authorId ?? null),
     unread: unreadBy.get(c.id) ?? 0,
     lastReadAt: readAt.get(c.id) ?? null,
   }));
@@ -202,7 +203,20 @@ export async function getConversation(conversationId: string, memberId: string) 
     with: { members: { with: { member: true } }, match: { with: { listing: true } } },
   });
   if (!c || !c.members.some((m) => m.memberId === memberId)) return undefined;
-  return { ...c, others: c.members.map((x) => x.member).filter((m) => m.id !== memberId) };
+  return {
+    ...c,
+    others: othersIn(c.members, memberId),
+    kikiIds: c.members.filter((x) => x.member.role === "staff").map((x) => x.member.id),
+  };
+}
+
+/** The Kiki team sits in every match chat but shows up as "Kiki", not as a person. */
+function othersIn(ms: { member: Member }[], viewerId: string) {
+  return ms.map((x) => x.member).filter((m) => m.id !== viewerId && m.role !== "staff");
+}
+
+function isKikiAuthor(ms: { member: Member }[], authorId: string | null) {
+  return authorId === null || ms.some((x) => x.member.id === authorId && x.member.role === "staff");
 }
 
 export async function getMessages(conversationId: string, after?: string) {

@@ -11,7 +11,7 @@ type Msg = SentMessage & { pending?: boolean };
 
 const POLL_MS = 3000;
 
-export function Thread({ conversationId, viewerId, people, initial, placeholder }: { conversationId: string; viewerId: string; people: Record<string, Person>; initial: SentMessage[]; placeholder: string }) {
+export function Thread({ conversationId, viewerId, people, kikiIds, initial, placeholder }: { conversationId: string; viewerId: string; people: Record<string, Person>; kikiIds: string[]; initial: SentMessage[]; placeholder: string }) {
   const [messages, setMessages] = useState<Msg[]>(initial);
   const [draft, setDraft] = useState("");
   const [error, setError] = useState<string | null>(null);
@@ -85,7 +85,7 @@ export function Thread({ conversationId, viewerId, people, initial, placeholder 
           const prev = messages[i - 1];
           const showDay = !prev || fmtDay(prev.createdAt) !== day;
           const mine = m.authorId === viewerId;
-          const kiki = m.authorId === null;
+          const kiki = !mine && (m.authorId === null || kikiIds.includes(m.authorId));
           const grouped = prev && prev.authorId === m.authorId && !showDay;
           return (
             <div key={m.id}>

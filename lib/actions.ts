@@ -202,9 +202,11 @@ async function postKikiMessage(tx: Tx, m: { id: string; guestId: string; hostId:
   if (!c) {
     c = { id: id("c") };
     await tx.insert(conversations).values({ id: c.id, kind: "match", matchId: m.id });
+    const staff = await tx.select({ id: members.id }).from(members).where(eq(members.role, "staff"));
     await tx.insert(conversationMembers).values([
       { conversationId: c.id, memberId: m.guestId },
       { conversationId: c.id, memberId: m.hostId },
+      ...staff.map((s) => ({ conversationId: c.id, memberId: s.id })), // the Kiki team can read and reply as Kiki
     ]);
   }
   await tx.insert(messages).values({ id: id("msg"), conversationId: c.id, authorId: null, body });

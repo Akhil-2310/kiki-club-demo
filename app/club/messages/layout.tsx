@@ -32,7 +32,7 @@ async function Inbox() {
     <ul className="min-h-0 flex-1 space-y-1 overflow-y-auto px-2 pb-3">
       {inbox.map((c) => {
         const title = c.others.map((o) => firstName(o.name)).join(", ");
-        const preview = c.last ? `${c.last.authorId === viewer.id ? "You: " : c.last.authorId === null ? "Kiki: " : ""}${c.last.body}` : "Say hi 👋";
+        const preview = c.last ? `${c.last.authorId === viewer.id ? "You: " : c.lastByKiki ? "Kiki: " : ""}${c.last.body}` : "Say hi 👋";
         const when = c.last ? (parseTs(c.last.createdAt).toISOString().slice(0, 10) === today ? fmtTime(c.last.createdAt) : fmtShort(parseTs(c.last.createdAt).toISOString())) : "";
         return (
           <li key={c.id}>

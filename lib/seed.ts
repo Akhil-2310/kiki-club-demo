@@ -583,6 +583,8 @@ export function seed(): SeedData {
       { conversationId: "c_x1", memberId: "m_ruby", lastReadAt: "2026-12-11T12:30:00.000Z" },
       { conversationId: "c_x3", memberId: DEMO_MEMBER_ID, lastReadAt: null },
       { conversationId: "c_x3", memberId: "m_emma", lastReadAt: "2026-12-14T09:20:00.000Z" },
+      { conversationId: "c_x1", memberId: STAFF_MEMBER_ID, lastReadAt: "2026-12-11T12:30:00.000Z" },
+      { conversationId: "c_x3", memberId: STAFF_MEMBER_ID, lastReadAt: null },
       { conversationId: "c_d1", memberId: DEMO_MEMBER_ID, lastReadAt: "2026-12-14T09:45:00.000Z" },
       { conversationId: "c_d1", memberId: "m_sophie", lastReadAt: "2026-12-14T10:05:00.000Z" },
     ],
