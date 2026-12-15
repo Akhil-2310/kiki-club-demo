@@ -4,6 +4,14 @@ A Next.js prototype of London's invite-only sublet club, themed to match kiki.cl
 home while they travel, or stay in a real London home while they settle in. Kiki matchmakes every stay, both
 sides sign one sublet agreement, and the guest pays deposit + rent to Kiki.
 
+> [!IMPORTANT]
+> **Disclaimer.** This is an unofficial, independent prototype. It is not made, endorsed or operated by Kiki Club.
+> The Kiki Club name, logo, brand, product concept and all related trademarks and intellectual property belong
+> entirely to Kiki Club and its owners. I claim no ownership of, or rights in, any of it. The logo files in
+> `public/brand/` and the favicon are Kiki Club's and are included only to show what the prototype could look like.
+> All members, homes, messages and reviews in the demo are fictional. If you represent Kiki Club and would like
+> anything changed or removed, please open an issue and it will be taken down promptly.
+
 Built with Next.js 16 (App Router, Cache Components, Server Actions), TypeScript and Tailwind CSS v4.
 
 ## Run it
