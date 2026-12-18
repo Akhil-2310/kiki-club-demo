@@ -4,6 +4,8 @@ A Next.js prototype of London's invite-only sublet club, themed to match kiki.cl
 home while they travel, or stay in a real London home while they settle in. Kiki matchmakes every stay, both
 sides sign one sublet agreement, and the guest pays deposit + rent to Kiki.
 
+**🎬 Demo video:** [youtu.be/6kDDbfxh9cc](https://youtu.be/6kDDbfxh9cc) · **Live demo:** [main.d3hrylh4zemi64.amplifyapp.com](https://main.d3hrylh4zemi64.amplifyapp.com)
+
 > [!IMPORTANT]
 > **Disclaimer.** This is an unofficial, independent prototype. It is not made, endorsed or operated by Kiki Club.
 > The Kiki Club name, logo, brand, product concept and all related trademarks and intellectual property belong
